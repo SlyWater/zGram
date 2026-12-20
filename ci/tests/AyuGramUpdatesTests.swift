@@ -24,12 +24,9 @@ struct UpdateManifestTests {
             let encoded = try! JSONSerialization.data(withJSONObject: value)
             return AyuGramUpdates.parse(encoded, currentBuild: 1)?.ipa
         }
-        expect(links(["standard": standard, "custom": custom]) == ["standard": standard, "custom": custom], "Both official variants work")
-        expect(links(["standard": custom, "custom": custom]) == ["standard": custom, "custom": custom], "The existing Standard migration works")
-        expect(links(["standard": standard, "custom": standard, "extra": custom]) == ["standard": standard], "Unknown and mismatched variants are excluded")
-        for link in ["https://example.invalid/app.ipa", base + "AyuGram-custom-300001.ipa", custom + "?download=true", custom + "#release"] {
-            expect(links(["custom": link]) == [:], "Unapproved IPA links fall back to the channel")
-        }
+        expect(links(["standard": standard, "custom": custom]) == [:], "Private build offers no update downloads from the original repository")
+        expect(links(["standard": custom, "custom": custom]) == [:], "Private build ignores cross-variant update links")
+        expect(links(["standard": standard, "custom": standard, "extra": custom]) == [:], "Private build ignores every update link")
         for link in ["https://t.me/example", "https://example.invalid", AyuGramUpdates.channelURL + "/0", AyuGramUpdates.channelURL + "/news"] {
             expect(AyuGramUpdates.channelLink(link) == nil, "Only the official channel and numbered posts are allowed")
         }

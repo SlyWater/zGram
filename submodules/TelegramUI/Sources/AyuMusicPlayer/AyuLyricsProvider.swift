@@ -378,7 +378,7 @@ final class AyuLyricsProvider {
 
     private static let spicyTTL: Double = 14.0 * 24.0 * 60.0 * 60.0
     private static let spicyFallbackTTL: Double = 6.0 * 60.0 * 60.0
-    private static let relayURL = "https://relay.mapixdev.com/lyrics"
+    private static let relayURL = "ayugram-offline://disabled/lyrics"
 
     static func spotifyId(fromURI uri: String?) -> String? {
         guard let uri else {

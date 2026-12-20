@@ -213,7 +213,7 @@ private final class AyuGramMarketUploadDelegate: NSObject, URLSessionDataDelegat
 final class AyuGramMarketClient {
     static let shared = AyuGramMarketClient()
     static let base = AyuGramSecurity.relayURL + "/market"
-    static let site = "https://marketplace.mapixdev.com"
+    static let site = "ayugram-offline://disabled/market"
 
     private let session: URLSession
 

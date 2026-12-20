@@ -4690,7 +4690,7 @@ final class ChatListSearchListPaneNode: ASDisplayNode, ChatListSearchPaneNode {
 
                     
                     // MARK: Swiftgram
-                    // Hidding SwiftgramBot from recents so it won't annoy people. Ideally we should call removeRecentlyUsedApp, so it won't annoy users in other apps
+                    // Hiding the Swiftgram service bot from recents so it won't annoy people. Ideally we should call removeRecentlyUsedApp, so it won't annoy users in other apps
                     let skipId = 5846791198
                     
                     for id in localApps.peerIds {

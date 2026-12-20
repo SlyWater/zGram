@@ -159,8 +159,10 @@ public struct AyuGramOrigin: Equatable {
 public final class AyuGramSecurity {
     public static let shared = AyuGramSecurity()
     public static let didChange = Notification.Name("AyuGram.Security.didChange")
-    public static let relayURL = "https://relay.mapixdev.com"
-    public static let releaseURL = "https://github.com/mapix3/AyuGram-iOS/releases/download/build-"
+    /// Private build: the relay and release endpoints are disabled. The custom scheme
+    /// cannot be routed by URLSession, so any legacy call site fails locally without a connection.
+    public static let relayURL = "ayugram-offline://disabled"
+    public static let releaseURL = "ayugram-offline://disabled/releases/build-"
 
     public static let officialRepository = "mapix3/AyuGram-iOS"
 

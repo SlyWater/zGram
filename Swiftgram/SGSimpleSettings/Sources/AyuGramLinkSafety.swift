@@ -12,7 +12,7 @@ public enum AyuGramLinkSafety {
     private static let lock = NSLock()
     private static var verdicts: [String: (Bool, Double)] = [:]
 
-    public static let trustedHosts: [String] = ["telegram.org", "t.me", "telegram.me", "telegra.ph", "telesco.pe", "fragment.com", "mapixdev.com", "apple.com", "icloud.com"]
+    public static let trustedHosts: [String] = ["telegram.org", "t.me", "telegram.me", "telegra.ph", "telesco.pe", "fragment.com", "apple.com", "icloud.com"]
 
     public static var checkLinks: Bool {
         get {

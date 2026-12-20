@@ -2,9 +2,10 @@ import Foundation
 import BuildConfig
 
 public struct SGConfig: Codable {
-    public var apiUrl: String = "https://api.swiftgram.app"
-    public var webappUrl: String = "https://my.swiftgram.app"
-    public var botUsername: String = "SwiftgramBot"
+    /// Private build: Swiftgram network services are disabled.
+    public var apiUrl: String = "ayugram-offline://disabled"
+    public var webappUrl: String = "ayugram-offline://disabled/webapp"
+    public var botUsername: String = ""
     public var publicKey: String?
     public var iaps: [String] = []
 }

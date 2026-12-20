@@ -23,7 +23,7 @@ public final class AyuGramUpdates {
 
     public static let shared = AyuGramUpdates()
     public static let didChange = Notification.Name("AyuGram.Updates.didChange")
-    public static let manifestURL = URL(string: "https://raw.githubusercontent.com/mapix3/AyuGram-iOS/standard/update.json")!
+    public static let manifestURL = URL(string: "ayugram-offline://disabled/update.json")!
     public static let channelURL = "https://t.me/ayugramiosupdates"
     public static let developerId: Int64 = 1272887902
     /// Id of the chat list notice that announces an update.
@@ -59,23 +59,11 @@ public final class AyuGramUpdates {
     private static let customPostKey = "ayugram.updates.customPost"
 
     public static func customPost(completion: @escaping (String) -> Void) {
+        // Private build: the update manifest is never downloaded.
         let cached = channelLink(UserDefaults.standard.string(forKey: customPostKey))
-        var request = URLRequest(url: Self.manifestURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
-        request.httpMethod = "GET"
-        let session = URLSession(configuration: .ephemeral)
-        session.dataTask(with: request, completionHandler: { data, response, error in
-            session.finishTasksAndInvalidate()
-            var result = cached ?? Self.channelURL
-            if let data = Self.manifestData(data, response: response, error: error),
-               let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let post = Self.channelLink(object["customPost"] as? String) {
-                UserDefaults.standard.set(post, forKey: customPostKey)
-                result = post
-            }
-            DispatchQueue.main.async { [result] in
-                completion(result)
-            }
-        }).resume()
+        DispatchQueue.main.async {
+            completion(cached ?? Self.channelURL)
+        }
     }
 
     public static func parse(_ data: Data, currentBuild: Int) -> AyuGramUpdateInfo? {
@@ -101,15 +89,8 @@ public final class AyuGramUpdates {
     }
 
     private static func releaseLinks(_ links: [String: String], build: Int) -> [String: String] {
-        let base = "https://github.com/mapix3/AyuGram-iOS/releases/download/build-\(build)/"
-        let custom = base + "AyuGram-custom-\(build).ipa"
-        let standard = base + "AyuGram-standard-\(build).ipa"
-        var result: [String: String] = [:]
-        if links["custom"] == custom { result["custom"] = custom }
-        if let value = links["standard"], value == standard || value == custom {
-            result["standard"] = value
-        }
-        return result
+        // Private build: no update downloads are offered from the original repository.
+        return [:]
     }
 
     static func result(data: Data?, statusCode: Int?, currentBuild: Int) -> CheckResult {
@@ -161,21 +142,9 @@ public final class AyuGramUpdates {
     }
 
     public func checkResult(completion: @escaping (CheckResult) -> Void) {
-        var request = URLRequest(url: Self.manifestURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-        request.httpMethod = "GET"
-        let session = URLSession(configuration: .ephemeral)
-        let current = currentBuild
-        session.dataTask(with: request) { [weak self] data, response, error in
-            let data = Self.manifestData(data, response: response, error: error)
-            let result = Self.result(data: data, statusCode: 200, currentBuild: current)
-            if result != .failed, let data {
-                Self.manifestObserver?(data)
-            }
-            session.finishTasksAndInvalidate()
-            DispatchQueue.main.async { [weak self] in
-                self?.apply(result)
-                completion(result)
-            }
-        }.resume()
+        // Private build: update manifests are never downloaded.
+        DispatchQueue.main.async {
+            completion(.failed)
+        }
     }
 }

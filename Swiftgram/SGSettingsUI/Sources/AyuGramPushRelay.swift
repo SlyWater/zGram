@@ -14,7 +14,8 @@ import SGSimpleSettings
 import SGStrings
 
 enum AyuGramPushRelay {
-    static let baseURL = "https://relay.mapixdev.com"
+    /// Private build: no relay is contacted; this unsupported scheme fails locally.
+    static let baseURL = "ayugram-offline://disabled"
 
     static let barkAppStoreURL = URL(string: "https://apps.apple.com/app/id1403753865")!
 
@@ -32,8 +33,8 @@ enum AyuGramPushRelay {
         return URL(string: "bark://").map { UIApplication.shared.canOpenURL($0) } == true
     }
 
-    /// The key from whatever the Bark app lets you copy: the key itself, a link
-    /// (`https://api.day.app/KEY/...`), a `GET` line, a `curl` command or its JSON body
+    /// The key from whatever the Bark app lets you copy: the key itself, a Bark endpoint
+    /// URL, a `GET` line, a `curl` command or its JSON body
     /// (`"device_key": "KEY"`). Returns "" for empty input and nil when no key is found.
     static func parseBarkKey(_ input: String) -> String? {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -157,20 +157,26 @@ def check_deleted_chats(source: Path):
     assert 'source.flags.contains(.AyuLocallyDeleted) || (ignoresProtection && ayuIsSourceCopyProtected(' in protection, 'Deleted messages are forwarded as new messages'
 
 
-def check_push_relay(source: Path):
-    relay = (source / 'Swiftgram/SGSettingsUI/Sources/AyuGramPushRelay.swift').read_text()
-    worker = (source / 'push-relay/worker.js').read_text()
-    # The app and the relay agree on the endpoint layout: d (32) | public key (65) | auth (16) | Bark key.
-    assert 'keys.count == 113' in relay and 'subdata(in: 32 ..< 97)' in relay and 'subdata(in: 97 ..< 113)' in relay
-    assert 'blob.slice(113)' in worker and 'blob.slice(32, 97)' in worker
-    assert re.search(r'baseURL = "https://[^"]+"', relay), 'The relay address is set'
-    assert 'AyuGramPushRelay.renew(context: context)' in (source / 'Swiftgram/SGSettingsUI/Sources/AyuGramUpdatePrompt.swift').read_text()
-    for plist in ['Telegram-iOS/Info.plist', 'Telegram-iOS/InfoBazel.plist', 'BUILD']:
-        text = (source / 'Telegram' / plist).read_text()
-        assert '<string>ayugram</string>' in text, 'Bark opens AyuGram'
-        assert '<string>bark</string>' in text, 'AyuGram can tell whether Bark is installed'
-    assert 'apps.apple.com/app/id1403753865' in relay, 'Without Bark its App Store page opens'
-    subprocess.run(['node', 'push-relay/test.mjs'], cwd=source, check=True)
+def check_private_transport(source: Path):
+    """Private build: the author's relay, bot and GitHub endpoints are absent."""
+    forbidden = [
+        'relay.mapixdev.com',
+        'marketplace.mapixdev.com',
+        'mapixdev.com',
+        'raw.githubusercontent.com/mapix3',
+        'github.com/mapix3/AyuGram-iOS/releases',
+        'api.swiftgram.app',
+        'my.swiftgram.app',
+        'SwiftgramBot',
+        'raw.githubusercontent.com/Swiftgram',
+    ]
+    for root in [source / 'Swiftgram', source / 'submodules']:
+        for path in root.rglob('*.swift'):
+            text = path.read_text(encoding='utf-8', errors='replace')
+            for needle in forbidden:
+                assert needle not in text, (str(path), needle)
+    assert not (source / 'push-relay').exists(), 'The author push-relay server is removed from the private fork'
+    assert not (source / 'push-relay/worker.js').exists(), 'The relay worker is removed'
 
 
 def check_deferred_reads(source: Path):
@@ -212,7 +218,7 @@ def check_history(source: Path):
     check_edit_versions(source)
     check_update_installers(source)
     check_deferred_reads(source)
-    check_push_relay(source)
+    check_private_transport(source)
     check_deleted_chats(source)
     output = source / 'build-input/ayu-history-checks'
     output.mkdir(parents=True, exist_ok=True)
