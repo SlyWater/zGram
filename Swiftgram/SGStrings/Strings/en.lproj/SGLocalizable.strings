@@ -589,11 +589,12 @@
 "Ayu.TerminatedNotice" = "zGram was closed and notifications are paused. Open it to turn them back on.";
 "Ayu.BackgroundMode.Header" = "BACKGROUND MODE";
 "Ayu.BackgroundMode" = "Keep alive";
+"Ayu.BackgroundMode.Eco" = "Eco";
 "Ayu.BackgroundMode.Audio" = "Silent audio";
 "Ayu.BackgroundMode.Location" = "Location";
 "Ayu.BackgroundMode.AudioLocation" = "Audio + location";
 "Ayu.BackgroundMode.Off" = "Off";
-"Ayu.BackgroundMode.Notice" = "How zGram stays connected in the background. All accounts stay online; rendering stops and only incoming messages are processed. Location uses the lowest accuracy and needs location access (\"Always\" is best).";
+"Ayu.BackgroundMode.Notice" = "How zGram stays connected in the background. Keep-alive is for the main account only. Eco: while charging — as long as it charges; on battery — 2 minutes after you leave the app, then zGram sleeps. Silent audio and location keep the connection always. Rendering stops in the background and media is not prefetched. Location uses the lowest accuracy and needs \"Always\" access.";
 "Ayu.NotificationPicture" = "Download picture";
 "Ayu.AISection" = "Search and AI";
 "Ayu.SearchEngine" = "Search engine";

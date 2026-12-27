@@ -5,7 +5,8 @@ public enum AyuGramServer {
     public static let address = "ayugram-offline://disabled"
     public static let didChange = Notification.Name("AyuGram.Server.didChange")
 
-    private static let offKey = "ayuGram.server.off"
+    // Private build: the server is off unless the user turns it on; nothing reaches the stub address.
+    private static let onKey = "ayuGram.server.on"
     private static let isExtension = Bundle.main.bundlePath.hasSuffix(".appex")
     private static let lock = NSLock()
     private static var running: [Running] = []
@@ -19,7 +20,7 @@ public enum AyuGramServer {
     }
 
     public static var isEnabled: Bool {
-        return !AyuGramServer.isExtension && !UserDefaults.standard.bool(forKey: AyuGramServer.offKey)
+        return !AyuGramServer.isExtension && UserDefaults.standard.bool(forKey: AyuGramServer.onKey)
     }
 
     public static func setEnabled(_ value: Bool) {
@@ -27,9 +28,9 @@ public enum AyuGramServer {
             return
         }
         if value {
-            UserDefaults.standard.removeObject(forKey: AyuGramServer.offKey)
+            UserDefaults.standard.set(true, forKey: AyuGramServer.onKey)
         } else {
-            UserDefaults.standard.set(true, forKey: AyuGramServer.offKey)
+            UserDefaults.standard.removeObject(forKey: AyuGramServer.onKey)
             AyuGramServer.lock.lock()
             let tasks = AyuGramServer.running.compactMap { $0.task }
             AyuGramServer.running = []

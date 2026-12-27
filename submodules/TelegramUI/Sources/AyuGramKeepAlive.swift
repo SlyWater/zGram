@@ -388,6 +388,11 @@ final class AyuGramKeepAlive {
     private var telegramAudioActive = false
     private var observers: [NSObjectProtocol] = []
 
+    /// Eco mode: on battery the connection is kept only this long after the app goes to the background.
+    private static let ecoWindowSeconds: Double = 120.0
+    private var ecoDeadline: Double?
+    private var ecoTimer: SwiftSignalKit.Timer?
+
     private(set) var isWanted = false {
         didSet {
             if self.isWanted != oldValue {
@@ -423,7 +428,11 @@ final class AyuGramKeepAlive {
             if self.inForeground && self.mode.usesLocation {
                 self.location.prepare()
             }
-            self.apply()
+            self.refreshEcoWindow()
+        }))
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        self.observers.append(NotificationCenter.default.addObserver(forName: UIDevice.batteryStateDidChangeNotification, object: nil, queue: .main, using: { [weak self] _ in
+            self?.refreshEcoWindow()
         }))
         if self.mode.usesLocation {
             self.location.prepare()
@@ -432,6 +441,7 @@ final class AyuGramKeepAlive {
     }
 
     deinit {
+        self.ecoTimer?.invalidate()
         for observer in self.observers {
             NotificationCenter.default.removeObserver(observer)
         }
@@ -450,7 +460,7 @@ final class AyuGramKeepAlive {
         if inForeground {
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [AyuGramBackgroundNotifier.terminatedIdentifier])
         }
-        self.apply()
+        self.refreshEcoWindow()
     }
 
     func noteBackgroundWakeup() {
@@ -467,8 +477,54 @@ final class AyuGramKeepAlive {
         self.apply()
     }
 
+    /// Whether the device is plugged in (charging or full).
+    private var isCharging: Bool {
+        let state = UIDevice.current.batteryState
+        return state == .charging || state == .full
+    }
+
+    /// Eco mode only keeps the connection on battery for a short while after the app goes to the background.
+    private var ecoAllowsBackground: Bool {
+        guard self.mode.isEco else {
+            return true
+        }
+        if self.isCharging {
+            return true
+        }
+        if let deadline = self.ecoDeadline, CACurrentMediaTime() < deadline {
+            return true
+        }
+        return false
+    }
+
+    private func refreshEcoWindow() {
+        if self.mode.isEco && !self.inForeground {
+            if self.isCharging {
+                self.ecoDeadline = nil
+                self.ecoTimer?.invalidate()
+                self.ecoTimer = nil
+            } else if self.ecoDeadline == nil {
+                self.ecoDeadline = CACurrentMediaTime() + AyuGramKeepAlive.ecoWindowSeconds
+                let timer = SwiftSignalKit.Timer(timeout: AyuGramKeepAlive.ecoWindowSeconds, repeat: false, completion: { [weak self] in
+                    guard let self else {
+                        return
+                    }
+                    self.ecoTimer = nil
+                    self.apply()
+                }, queue: Queue.mainQueue())
+                self.ecoTimer = timer
+                timer.start()
+            }
+        } else {
+            self.ecoDeadline = nil
+            self.ecoTimer?.invalidate()
+            self.ecoTimer = nil
+        }
+        self.apply()
+    }
+
     private func apply() {
-        let inBackground = !self.inForeground && !self.heatPaused
+        let inBackground = !self.inForeground && !self.heatPaused && self.ecoAllowsBackground
         let usesLocation = self.mode.usesLocation
         self.location.update(enabled: usesLocation && !self.heatPaused, wanted: inBackground)
         let locationAvailable = usesLocation && self.location.isAvailable

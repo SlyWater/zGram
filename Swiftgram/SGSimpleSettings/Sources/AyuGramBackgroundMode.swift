@@ -1,6 +1,7 @@
 import Foundation
 
 public enum AyuGramBackgroundMode: String, CaseIterable {
+    case eco
     case audio
     case location
     case audioAndLocation
@@ -14,7 +15,7 @@ public enum AyuGramBackgroundMode: String, CaseIterable {
             if let raw = UserDefaults.standard.string(forKey: AyuGramBackgroundMode.key), let value = AyuGramBackgroundMode(rawValue: raw) {
                 return value
             }
-            return .audio
+            return .eco
         }
         set {
             UserDefaults.standard.set(newValue.rawValue, forKey: AyuGramBackgroundMode.key)
@@ -24,11 +25,16 @@ public enum AyuGramBackgroundMode: String, CaseIterable {
 
     public var usesAudio: Bool {
         switch self {
-        case .audio, .audioAndLocation:
+        case .eco, .audio, .audioAndLocation:
             return true
         case .location, .off:
             return false
         }
+    }
+
+    /// Eco keeps only the main account connected, and on battery only for a short while after leaving the app.
+    public var isEco: Bool {
+        return self == .eco
     }
 
     public var usesLocation: Bool {
@@ -42,6 +48,8 @@ public enum AyuGramBackgroundMode: String, CaseIterable {
 
     public var titleKey: String {
         switch self {
+        case .eco:
+            return "Ayu.BackgroundMode.Eco"
         case .audio:
             return "Ayu.BackgroundMode.Audio"
         case .location:
