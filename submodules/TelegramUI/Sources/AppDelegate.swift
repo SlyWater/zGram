@@ -1076,6 +1076,16 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 // MARK: Swiftgram
                 icons = [
                     PresentationAppIcon(name: "AyuClassic", imageName: "AyuClassic", isDefault: true),
+                    PresentationAppIcon(name: "AyuZMidnight", imageName: "AyuZMidnight"),
+                    PresentationAppIcon(name: "AyuZNeon", imageName: "AyuZNeon"),
+                    PresentationAppIcon(name: "AyuZPaper", imageName: "AyuZPaper"),
+                    PresentationAppIcon(name: "AyuZTerminal", imageName: "AyuZTerminal"),
+                    PresentationAppIcon(name: "AyuZGold", imageName: "AyuZGold"),
+                    PresentationAppIcon(name: "AyuZGlass", imageName: "AyuZGlass"),
+                    PresentationAppIcon(name: "AyuZPixel", imageName: "AyuZPixel"),
+                    PresentationAppIcon(name: "AyuZEmber", imageName: "AyuZEmber"),
+                    PresentationAppIcon(name: "AyuZGhost", imageName: "AyuZGhost"),
+                    PresentationAppIcon(name: "AyuZAurora", imageName: "AyuZAurora"),
                     PresentationAppIcon(name: "AyuPurple", imageName: "AyuPurple"),
                     PresentationAppIcon(name: "AyuRed", imageName: "AyuRed"),
                     PresentationAppIcon(name: "AyuWhite", imageName: "AyuWhite"),

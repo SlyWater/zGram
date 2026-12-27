@@ -18,7 +18,17 @@ public enum AyuGramIconSettings {
     }
 
     private static let titles: [String: String] = [
-        "AyuClassic": "AyuGram",
+        "AyuClassic": "zGram",
+        "AyuZMidnight": "Z Midnight",
+        "AyuZNeon": "Z Neon",
+        "AyuZPaper": "Z Paper",
+        "AyuZTerminal": "Z Terminal",
+        "AyuZGold": "Z Gold",
+        "AyuZGlass": "Z Glass",
+        "AyuZPixel": "Z Pixel",
+        "AyuZEmber": "Z Ember",
+        "AyuZGhost": "Z Ghost",
+        "AyuZAurora": "Z Aurora",
         "AyuPurple": "Purple",
         "AyuRed": "Red",
         "AyuWhite": "White",

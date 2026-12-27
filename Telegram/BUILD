@@ -323,6 +323,16 @@ filegroup(
 # MARK: Swiftgram alternative icons
 alternate_icon_folders = [
     "AyuClassic",
+    "AyuZMidnight",
+    "AyuZNeon",
+    "AyuZPaper",
+    "AyuZTerminal",
+    "AyuZGold",
+    "AyuZGlass",
+    "AyuZPixel",
+    "AyuZEmber",
+    "AyuZGhost",
+    "AyuZAurora",
     "AyuPurple",
     "AyuRed",
     "AyuWhite",

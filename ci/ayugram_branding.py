@@ -7,7 +7,7 @@ import subprocess
 import struct
 import zipfile
 
-AYU_ICONS = ['AyuClassic', 'AyuPurple', 'AyuRed', 'AyuWhite', 'AyuMono', 'AyuSunset', 'AyuNeon', 'AyuGlass', 'AyuGold', 'AyuWinter', 'AyuOcean', 'AyuSakura', 'AyuTerminal', 'AyuFire', 'AyuHolo', 'AyuCarbon', 'AyuGhost', 'AyuBlueprint', 'AyuPixel', 'AyuArrowWhitePurple', 'AyuArrowWhiteRed', 'AyuArrowSunset', 'AyuArrowAurora', 'AyuArrowNeon', 'AyuArrowChrome', 'AyuArrowGlass', 'AyuArrowHolo', 'AyuArrowWinter', 'AyuArrowCarbon', 'AyuArrowTerminal', 'AyuArrowPixel', 'AyuArrowOrange', 'AyuArrowAmber', 'AyuArrowLime', 'AyuArrowEmerald', 'AyuArrowTeal', 'AyuArrowSky', 'AyuArrowBlue', 'AyuArrowIndigo', 'AyuArrowMagenta', 'AyuArrowPink', 'AyuArrowCrimson', 'AyuArrowGraphite', 'AyuArrowBlack']
+AYU_ICONS = ['AyuClassic', 'AyuZMidnight', 'AyuZNeon', 'AyuZPaper', 'AyuZTerminal', 'AyuZGold', 'AyuZGlass', 'AyuZPixel', 'AyuZEmber', 'AyuZGhost', 'AyuZAurora', 'AyuPurple', 'AyuRed', 'AyuWhite', 'AyuMono', 'AyuSunset', 'AyuNeon', 'AyuGlass', 'AyuGold', 'AyuWinter', 'AyuOcean', 'AyuSakura', 'AyuTerminal', 'AyuFire', 'AyuHolo', 'AyuCarbon', 'AyuGhost', 'AyuBlueprint', 'AyuPixel', 'AyuArrowWhitePurple', 'AyuArrowWhiteRed', 'AyuArrowSunset', 'AyuArrowAurora', 'AyuArrowNeon', 'AyuArrowChrome', 'AyuArrowGlass', 'AyuArrowHolo', 'AyuArrowWinter', 'AyuArrowCarbon', 'AyuArrowTerminal', 'AyuArrowPixel', 'AyuArrowOrange', 'AyuArrowAmber', 'AyuArrowLime', 'AyuArrowEmerald', 'AyuArrowTeal', 'AyuArrowSky', 'AyuArrowBlue', 'AyuArrowIndigo', 'AyuArrowMagenta', 'AyuArrowPink', 'AyuArrowCrimson', 'AyuArrowGraphite', 'AyuArrowBlack']
 
 SMALL_ICON_SIZES = [('Notification', 20, [1, 2, 3]), ('Small', 29, [2, 3]), ('Spotlight', 40, [2, 3])]
 
