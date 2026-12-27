@@ -484,7 +484,7 @@ public final class ChatMessageCommentFooterContentNode: ChatMessageBubbleContent
             self.glassView = glassView
             self.view.insertSubview(glassView, at: 0)
             
-            glassControl = UIControl()
+            glassControl = UIButton(type: .custom)
             glassControl.addTarget(self, action: #selector(self.glassControlPressed), for: .touchUpInside)
             glassControl.addTarget(self, action: #selector(self.glassControlHighlighted), for: [.touchDown, .touchDragEnter])
             glassControl.addTarget(self, action: #selector(self.glassControlUnhighlighted), for: [.touchUpInside, .touchUpOutside, .touchDragExit, .touchCancel])
@@ -494,7 +494,7 @@ public final class ChatMessageCommentFooterContentNode: ChatMessageBubbleContent
             self.glassControl = glassControl
             glassView.contentView.addSubview(glassControl)
         }
-        glassView.update(size: capsuleFrame.size, cornerRadius: height * 0.5, isDark: item.presentationData.theme.theme.overallDarkAppearance, tint: .panel, updateFrame: { view, frame in
+        glassView.update(size: capsuleFrame.size, cornerRadius: height * 0.5, isDark: item.presentationData.theme.theme.overallDarkAppearance, tint: item.presentationData.chatBubbleCorners.plainOnWallpaper ? .color(selectDateFillStaticColor(theme: item.presentationData.theme.theme, wallpaper: item.presentationData.theme.wallpaper)) : .panel, updateFrame: { view, frame in
             glassAnimation.animator.updateFrame(layer: view.layer, frame: frame, completion: nil)
         })
         glassControl.isEnabled = isEnabled
